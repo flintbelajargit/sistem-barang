@@ -26,6 +26,13 @@ class CategoryController extends Controller
         return redirect()->route('categories.index')->with('success', 'Kategori diupdate.');
     }
 
+    public function edit(Category $category)
+    {
+        return view('categories.edit', [
+            'category' => $category,
+        ]);
+    }
+
     public function destroy(Category $category)
     {
         $category->forceDelete();

@@ -20,37 +20,19 @@
                 <td>{{ $i + 1 }}</td>
                 <td>{{ $category->name }}</td>
                 <td>
-                    <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#editModal{{ $category->id }}">Edit</button>
+                    <!-- Diubah jadi link ke halaman edit -->
+                    <a href="{{ route('categories.edit', $category) }}" class="btn btn-sm btn-warning">Edit</a>
                     <form action="{{ route('categories.destroy', $category) }}" method="POST" class="d-inline">
                         @csrf @method('DELETE')
                         <button class="btn btn-sm btn-danger" onclick="return confirm('Yakin?')">Hapus</button>
                     </form>
                 </td>
             </tr>
-
-            <!-- Modal Edit -->
-            <div class="modal fade" id="editModal{{ $category->id }}" tabindex="-1">
-                <div class="modal-dialog">
-                    <form action="{{ route('categories.update', $category) }}" method="POST" class="modal-content">
-                        @csrf @method('PUT')
-                        <div class="modal-header">
-                            <h5 class="modal-title">Edit Kategori</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                        </div>
-                        <div class="modal-body">
-                            <input type="text" name="name" value="{{ $category->name }}" class="form-control" required>
-                        </div>
-                        <div class="modal-footer">
-                            <button type="submit" class="btn btn-primary">Simpan</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
             @endforeach
         </tbody>
     </table>
 
-    <!-- Modal Tambah -->
+    <!-- Modal Tambah (tetap) -->
     <div class="modal fade" id="addModal" tabindex="-1">
         <div class="modal-dialog">
             <form action="{{ route('categories.store') }}" method="POST" class="modal-content">

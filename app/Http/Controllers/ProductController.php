@@ -46,6 +46,14 @@ class ProductController extends Controller
         return redirect()->route('products.index')->with('success', 'Barang diupdate.');
     }
 
+    public function edit(Product $product)
+    {
+        return view('products.edit', [
+            'product' => $product,
+            'categories' => Category::all(),
+        ]);
+    }
+
     public function destroy(Product $product)
     {
         $product->forceDelete();
